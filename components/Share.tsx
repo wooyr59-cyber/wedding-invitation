@@ -32,21 +32,34 @@ export default function Share() {
 
   function shareKakao() {
     if (kakaoReady && window.Kakao) {
+      const invitationUrl = window.location.href;
+
       window.Kakao.Share.sendDefault({
         objectType: "feed",
         content: {
           title: "김동우 ♥ 우유림 결혼합니다.",
           description: "저희의 소중한 날에 초대합니다.",
           imageUrl: `${window.location.origin}/images/og-image.jpg`,
-          link: { mobileWebUrl: window.location.href, webUrl: window.location.href }
+          link: { mobileWebUrl: invitationUrl, webUrl: invitationUrl }
         },
-        buttons: [{ title: "청첩장 보기", link: { mobileWebUrl: window.location.href, webUrl: window.location.href } }]
+        // 카카오톡 공유 카드 하단에 표시되는 청첩장 이동 버튼
+        buttons: [
+          {
+            title: "청첩장 보기",
+            link: { mobileWebUrl: invitationUrl, webUrl: invitationUrl }
+          }
+        ]
       });
       return;
     }
 
     if (navigator.share) {
-      navigator.share({ title: "김동우 ♥ 우유림 결혼합니다.", text: "저희의 소중한 날에 초대합니다.", url: window.location.href }).catch(function () {});
+      // 브라우저 기본 공유 기능은 카카오톡 카드처럼 별도 버튼을 추가할 수 없어 링크를 함께 전달합니다.
+      navigator.share({
+        title: "김동우 ♥ 우유림 결혼합니다.",
+        text: "저희의 소중한 날에 초대합니다. 청첩장 보기:",
+        url: window.location.href
+      }).catch(function () {});
       return;
     }
 

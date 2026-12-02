@@ -6,7 +6,7 @@ import { CopyIcon, ChevronIcon } from "@/components/Icon";
 import { weddingConfig } from "@/config/wedding";
 
 export default function Account() {
-  const [open, setOpen] = useState<string | null>(null);
+  const [openGroups, setOpenGroups] = useState({ groom: false, bride: false });
   const [toast, setToast] = useState("");
 
   function copy(value: string) {
@@ -28,10 +28,10 @@ export default function Account() {
         <p className="section-desc">축하의 마음을 전하고 싶으신 분들을 위해<br/>계좌번호를 안내드립니다.</p>
         <div className="account-groups">
           {groups.map(function (group) {
-            const isOpen = open === group.id;
+            const isOpen = openGroups[group.id as "groom" | "bride"];
             return (
               <div className="account-group" key={group.id}>
-                <button type="button" className={`account-group-trigger ${isOpen ? "open" : ""}`} onClick={() => setOpen(isOpen ? null : group.id)}>
+                <button type="button" className={`account-group-trigger ${isOpen ? "open" : ""}`} onClick={() => setOpenGroups(function (previous) { return { ...previous, [group.id]: !previous[group.id as "groom" | "bride"] }; })}>
                   <span>{group.title}</span>
                   <ChevronIcon open={isOpen} />
                 </button>

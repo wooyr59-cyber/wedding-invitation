@@ -25,13 +25,6 @@ export default function Hero() {
 
         <div className="hero-shade" />
 
-        <div
-          className="hero-script"
-          aria-label="Getting Married"
-        >
-          <span>Getting</span>
-          <span>Married</span>
-        </div>
 
         <div className="hero-date-grid">
           <span>{day}TH</span>
