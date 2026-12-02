@@ -36,7 +36,7 @@ export default function Contact() {
   }, [open]);
 
   return <>
-    <button type="button" className="outline-button contact-open" onClick={() => setOpen(true)}>연락하기</button>
+    <button type="button" className="invitation-button invitation-button-soft contact-open" onClick={() => setOpen(true)}>연락하기</button>
     {mounted && open && createPortal(
       <div className="modal-backdrop" onClick={() => setOpen(false)}>
         <div

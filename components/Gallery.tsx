@@ -10,16 +10,57 @@ export default function Gallery() {
   const [selected, setSelected] = useState<number | null>(null);
   const visible = all ? images : images.slice(0, 9);
 
+  const lightboxOpen = selected !== null;
+
   useEffect(function () {
+    if (!lightboxOpen) return;
+
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const html = document.documentElement;
+    const previous = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      overflow: body.style.overflow,
+      htmlOverflow: html.style.overflow
+    };
+
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+    html.style.overflow = "hidden";
+
     function key(e: KeyboardEvent) {
-      if (selected === null) return;
-      if (e.key === "Escape") setSelected(null);
-      if (e.key === "ArrowRight") setSelected((selected + 1) % images.length);
-      if (e.key === "ArrowLeft") setSelected((selected - 1 + images.length) % images.length);
+      if (e.key === "Escape") {
+        setSelected(null);
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        setSelected(function (current) { return current === null ? current : (current + 1) % images.length; });
+      }
+      if (e.key === "ArrowLeft") {
+        setSelected(function (current) { return current === null ? current : (current - 1 + images.length) % images.length; });
+      }
     }
     window.addEventListener("keydown", key);
-    return function () { window.removeEventListener("keydown", key); };
-  }, [selected]);
+    return function () {
+      window.removeEventListener("keydown", key);
+      body.style.position = previous.position;
+      body.style.top = previous.top;
+      body.style.left = previous.left;
+      body.style.right = previous.right;
+      body.style.width = previous.width;
+      body.style.overflow = previous.overflow;
+      html.style.overflow = previous.htmlOverflow;
+      window.scrollTo(0, scrollY);
+    };
+  }, [lightboxOpen]);
 
   return <section className="paper-section gallery-section"><ScrollReveal>
     <p className="eyebrow">GALLERY</p>

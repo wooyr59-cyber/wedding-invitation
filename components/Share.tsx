@@ -20,21 +20,61 @@ export default function Share() {
     const timer = window.setInterval(function () {
       count += 1;
       if (window.Kakao) {
-        if (!window.Kakao.isInitialized()) window.Kakao.init(key);
-        setKakaoReady(window.Kakao.isInitialized());
-        window.clearInterval(timer);
+        try {
+          if (!window.Kakao.isInitialized()) window.Kakao.init(key);
+          const ready = window.Kakao.isInitialized() && !!window.Kakao.Share;
+          setKakaoReady(ready);
+          if (ready) window.clearInterval(timer);
+        } catch (error) {
+          console.error("Kakao SDK initialization failed", error);
+          window.clearInterval(timer);
+        }
       }
-      if (count >= 20) window.clearInterval(timer);
+      if (count >= 40) window.clearInterval(timer);
     }, 250);
 
     return function () { window.clearInterval(timer); };
   }, []);
 
-  function shareKakao() {
-    if (kakaoReady && window.Kakao) {
-      const invitationUrl = window.location.href;
+  async function copyInvitationLink(invitationUrl: string) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(invitationUrl);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = invitationUrl;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      }
+      window.alert("청첩장 링크를 복사했어요.\n\n'청첩장 보기' 버튼이 포함된 카카오톡 카드는 카카오 SDK 공유로 전송해야 표시됩니다.");
+    } catch (error) {
+      window.alert("링크 복사에 실패했어요. 주소창의 청첩장 주소를 복사해 주세요.");
+    }
+  }
 
-      window.Kakao.Share.sendDefault({
+  function shareKakao() {
+    const invitationUrl = window.location.href;
+    const key = process.env.NEXT_PUBLIC_KAKAO_JS_KEY;
+
+    if (!key || !window.Kakao || !window.Kakao.Share) {
+      copyInvitationLink(invitationUrl);
+      return;
+    }
+
+    try {
+      if (!window.Kakao.isInitialized()) window.Kakao.init(key);
+      if (!window.Kakao.isInitialized()) {
+        copyInvitationLink(invitationUrl);
+        return;
+      }
+
+      // buttonTitle은 피드 템플릿의 기본 '자세히 보기' 버튼명을 변경합니다.
+      // URL을 단순 복사하거나 OS 공유 메뉴로 전달하면 이 CTA 버튼은 생성되지 않습니다.
+      const shareResult = window.Kakao.Share.sendDefault({
         objectType: "feed",
         content: {
           title: "김동우 ♥ 우유림 결혼합니다.",
@@ -42,39 +82,33 @@ export default function Share() {
           imageUrl: `${window.location.origin}/images/og-image.jpg`,
           link: { mobileWebUrl: invitationUrl, webUrl: invitationUrl }
         },
-        // 피드 기본 버튼의 문구를 청첩장 보기로 변경
-        // content.link와 연결되어 공유 카드 하단에 CTA가 표시됩니다.
         buttonTitle: "청첩장 보기"
       });
-      return;
+      if (shareResult && typeof shareResult.catch === "function") {
+        shareResult.catch(function (error: unknown) {
+          console.error("Kakao Talk share failed", error);
+          copyInvitationLink(invitationUrl);
+        });
+      }
+    } catch (error) {
+      console.error("Kakao Talk share failed", error);
+      copyInvitationLink(invitationUrl);
     }
-
-    if (navigator.share) {
-      // 브라우저 기본 공유 기능은 카카오톡 카드처럼 별도 버튼을 추가할 수 없어 링크를 함께 전달합니다.
-      navigator.share({
-        title: "김동우 ♥ 우유림 결혼합니다.",
-        text: "저희의 소중한 날에 초대합니다. 청첩장 보기:",
-        url: window.location.href
-      }).catch(function () {});
-      return;
-    }
-
-    navigator.clipboard.writeText(window.location.href).then(function () {
-      window.alert("청첩장 링크가 복사되었습니다.");
-    });
   }
 
   return (
     <section className="share-section">
       <ScrollReveal>
         <p className="eyebrow">SHARE</p>
-        {/* <h2 className="share-title">소중한 분들과 함께해 주세요</h2> */}
         <p className="share-copy">청첩장을 카카오톡으로 전해보세요.</p>
-        <button type="button" className="kakao-share" onClick={shareKakao}>
-          <span className="kakao-bubble">●</span>
-          카카오톡 공유하기
+        <button type="button" className="invitation-button invitation-button-primary kakao-share" onClick={shareKakao}>
+          <span className="kakao-share-icon" aria-hidden="true">
+            <img src="/icons/kakao-talk.svg" alt="" />
+          </span>
+          <span className="kakao-share-label">카카오톡으로 초대장 보내기</span>
+          <span className="kakao-share-arrow" aria-hidden="true">↗</span>
         </button>
-        <p className="share-hint">{kakaoReady ? "카카오톡으로 청첩장을 공유합니다." : "카카오 SDK가 설정되지 않은 경우 기기 공유 기능으로 연결됩니다."}</p>
+        <p className="share-hint">{kakaoReady ? "카카오톡 카드에 '청첩장 보기' 버튼이 포함되어 전송됩니다." : "카카오 SDK 설정 시 '청첩장 보기' 버튼이 포함된 카카오톡 카드로 공유됩니다."}</p>
       </ScrollReveal>
     </section>
   );

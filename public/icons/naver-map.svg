@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="naver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0878ff"/><stop offset="1" stop-color="#00c85a"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="#fff"/>
+  <path d="M32 6C18.8 6 8 16.5 8 29.4 8 45.1 32 60 32 60s24-14.9 24-30.6C56 16.5 45.2 6 32 6Z" fill="url(#naver)"/>
+  <path d="M22 20h7.5L42 37V20h7v23h-7.4L29 26v17h-7V20Z" fill="#fff"/>
+</svg>

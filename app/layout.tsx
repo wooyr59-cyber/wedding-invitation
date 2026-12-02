@@ -18,7 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ko">
       <body>
-        <Script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" strategy="afterInteractive" />
+        <Script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.1/kakao.min.js" strategy="afterInteractive" />
         {children}
       </body>
     </html>

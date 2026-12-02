@@ -48,7 +48,7 @@ export default function Account() {
                             <b>{person.bank}</b>
                             <span>{person.account}</span>
                           </div>
-                          <button type="button" onClick={() => copy(person.account)} aria-label={`${person.name} 계좌번호 복사`}>
+                          <button type="button" className="invitation-button invitation-button-soft account-copy-button" onClick={() => copy(person.account)} aria-label={`${person.name} 계좌번호 복사`}>
                             <CopyIcon />
                             <span>복사</span>
                           </button>
