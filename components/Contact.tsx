@@ -5,9 +5,9 @@ import { createPortal } from "react-dom";
 import { weddingConfig } from "@/config/wedding";
 import { MessageIcon, PhoneIcon } from "@/components/Icon";
 
-const people = [
-  { side: "신랑측", relation: "신랑", name: weddingConfig.groom.name, phone: weddingConfig.groom.phone },
-  { side: "신부측", relation: "신부", name: weddingConfig.bride.name, phone: weddingConfig.bride.phone },
+const contactGroups = [
+  { side: "신랑측", people: weddingConfig.family.groom.filter(function (person) { return person.label === "아버지" || person.label === "어머니"; }) },
+  { side: "신부측", people: weddingConfig.family.bride.filter(function (person) { return person.label === "아버지" || person.label === "어머니"; }) },
 ];
 
 export default function Contact() {
@@ -50,13 +50,16 @@ export default function Contact() {
           <p className="eyebrow">CONTACT</p>
           <h3 id="contact-modal-title">연락하기</h3>
           <div className="contact-groups">
-            {people.map(function (person) { return <div className="contact-row" key={person.side}>
-              <div><span>{person.side}</span><strong>{person.relation} {person.name}</strong></div>
-              <div className="contact-actions">
-                <a href={`tel:${person.phone}`} aria-label="전화하기"><PhoneIcon /></a>
-                <a href={`sms:${person.phone}`} aria-label="문자하기"><MessageIcon /></a>
-              </div>
-            </div>; })}
+            {contactGroups.map(function (group) { return <section className="contact-family" key={group.side}>
+              <h4>{group.side}</h4>
+              {group.people.map(function (person) { return <div className="contact-row" key={person.label}>
+                <div><span>{person.label}</span><strong>{person.name}</strong></div>
+                <div className="contact-actions">
+                  <a href={`tel:${person.phone}`} aria-label={`${group.side} ${person.label} 전화하기`}><PhoneIcon /></a>
+                  <a href={`sms:${person.phone}`} aria-label={`${group.side} ${person.label} 문자하기`}><MessageIcon /></a>
+                </div>
+              </div>; })}
+            </section>; })}
           </div>
         </div>
       </div>,

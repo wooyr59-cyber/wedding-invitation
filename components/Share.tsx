@@ -42,13 +42,9 @@ export default function Share() {
           imageUrl: `${window.location.origin}/images/og-image.jpg`,
           link: { mobileWebUrl: invitationUrl, webUrl: invitationUrl }
         },
-        // 카카오톡 공유 카드 하단에 표시되는 청첩장 이동 버튼
-        buttons: [
-          {
-            title: "청첩장 보기",
-            link: { mobileWebUrl: invitationUrl, webUrl: invitationUrl }
-          }
-        ]
+        // 피드 기본 버튼의 문구를 청첩장 보기로 변경
+        // content.link와 연결되어 공유 카드 하단에 CTA가 표시됩니다.
+        buttonTitle: "청첩장 보기"
       });
       return;
     }

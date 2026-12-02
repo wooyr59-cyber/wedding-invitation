@@ -26,7 +26,10 @@ export default function Gallery() {
     <h2 className="section-title">우리의 순간</h2>
     <p className="section-desc">함께한 소중한 순간들을 담았습니다.</p>
     <div className="gallery-grid">{visible.map(function (image, i) { return <button key={image.src} onClick={() => setSelected(i)}><img src={image.src} alt={image.alt}/></button>; })}</div>
-    <button className="outline-button gallery-more" onClick={() => setAll(!all)}>{all ? "접기" : "사진 더보기"}</button>
+    <button type="button" className="gallery-more-button" onClick={() => setAll(!all)} aria-expanded={all}>
+      <span>{all ? "사진 접기" : "사진 더보기"}</span>
+      <span className="gallery-more-count">{all ? "−" : "+"}</span>
+    </button>
   </ScrollReveal>
   {selected !== null && <div className="lightbox" onClick={() => setSelected(null)}>
     <button className="lightbox-close" onClick={() => setSelected(null)}>×</button>
