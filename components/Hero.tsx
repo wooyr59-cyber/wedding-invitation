@@ -23,6 +23,7 @@ export default function Hero() {
           alt="김동우 우유림 웨딩 사진"
           loading="eager"
           fetchPriority="high"
+          decoding="async"
         />
 
         <div className="hero-shade" />
