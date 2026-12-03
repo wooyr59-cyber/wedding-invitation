@@ -6,8 +6,8 @@ import { weddingConfig } from "@/config/wedding";
 import { MessageIcon, PhoneIcon } from "@/components/Icon";
 
 const contactGroups = [
-  { side: "신랑측", people: weddingConfig.family.groom.filter(function (person) { return person.label === "신랑" || person.label === "아버지" || person.label === "어머니"; }) },
-  { side: "신부측", people: weddingConfig.family.bride.filter(function (person) { return person.label === "신부" || person.label === "아버지" || person.label === "어머니"; }) },
+  { side: "신랑측", people: weddingConfig.family.groom.filter(function (person) { return person.label === "아버지" || person.label === "어머니"; }) },
+  { side: "신부측", people: weddingConfig.family.bride.filter(function (person) { return person.label === "아버지" || person.label === "어머니"; }) },
 ];
 
 export default function Contact() {

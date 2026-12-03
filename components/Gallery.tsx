@@ -3,19 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 
-const images = Array.from({ length: 18 }, function (_, i) { return { src: `/images/wedding-${String(i + 1).padStart(2,"0")}.jpg`, alt: `웨딩 사진 ${i + 1}` }; });
+const images = Array.from({ length: 13 }, function (_, i) { return { src: `/images/wedding-${String(i + 1).padStart(2,"0")}.jpg`, alt: `웨딩 사진 ${i + 1}` }; });
 
 export default function Gallery() {
   const [all, setAll] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
-  const [slideDirection, setSlideDirection] = useState<"next" | "prev">("next");
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const visible = all ? images : images.slice(0, 9);
 
   const lightboxOpen = selected !== null;
 
   function movePhoto(direction: "next" | "prev") {
-    setSlideDirection(direction);
     setSelected(function (current) {
       if (current === null) return current;
       return direction === "next"
@@ -101,15 +99,15 @@ export default function Gallery() {
   >
     <button type="button" className="lightbox-close" aria-label="사진 닫기" onClick={(e) => { e.stopPropagation(); setSelected(null); }}>×</button>
     <button type="button" className="lightbox-arrow left" aria-label="이전 사진" onClick={(e) => { e.stopPropagation(); movePhoto("prev"); }}>‹</button>
-    <img
-      key={images[selected].src}
-      className={`lightbox-photo slide-${slideDirection}`}
-      src={images[selected].src}
-      alt={images[selected].alt}
-      draggable={false}
-      decoding="async"
-      onClick={(e) => e.stopPropagation()}
-    />
+    <div className="lightbox-viewport" onClick={(e) => e.stopPropagation()}>
+      <div className="lightbox-track" style={{ transform: `translate3d(-${selected * 100}vw, 0, 0)` }}>
+        {images.map(function (image) {
+          return <div className="lightbox-slide" key={image.src}>
+            <img className="lightbox-photo" src={image.src} alt={image.alt} draggable={false} decoding="async" />
+          </div>;
+        })}
+      </div>
+    </div>
     <button type="button" className="lightbox-arrow right" aria-label="다음 사진" onClick={(e) => { e.stopPropagation(); movePhoto("next"); }}>›</button>
     <span className="lightbox-counter">{selected + 1} / {images.length}</span>
   </div>}

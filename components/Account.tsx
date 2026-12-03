@@ -31,7 +31,7 @@ export default function Account() {
             const isOpen = openGroups[group.id as "groom" | "bride"];
             return (
               <div className="account-group" key={group.id}>
-                <button type="button" className={`account-group-trigger ${isOpen ? "open" : ""}`} onClick={() => setOpenGroups(function (previous) { return { ...previous, [group.id]: !previous[group.id as "groom" | "bride"] }; })}>
+                <button type="button" className={`account-group-trigger account-${group.id} ${isOpen ? "open" : ""}`} onClick={() => setOpenGroups(function (previous) { return { ...previous, [group.id]: !previous[group.id as "groom" | "bride"] }; })}>
                   <span>{group.title}</span>
                   <ChevronIcon open={isOpen} />
                 </button>
@@ -48,10 +48,25 @@ export default function Account() {
                             <b>{person.bank}</b>
                             <span>{person.account}</span>
                           </div>
-                          <button type="button" className="invitation-button invitation-button-soft account-copy-button" onClick={() => copy(person.account)} aria-label={`${person.name} 계좌번호 복사`}>
-                            <CopyIcon />
-                            <span>복사</span>
-                          </button>
+                          <div className="account-actions">
+                            <button type="button" className="invitation-button invitation-button-soft account-copy-button" onClick={() => copy(person.account)} aria-label={`${person.name} 계좌번호 복사`}>
+                              <CopyIcon />
+                              <span>복사</span>
+                            </button>
+                            <button
+                              type="button"
+                              className="invitation-button account-pay-button"
+                              onClick={() => {
+                                const payUrl = person.kakaoPayUrl;
+                                if (payUrl) window.open(payUrl, "_blank", "noopener,noreferrer");
+                                else window.alert("카카오페이 송금 링크가 아직 설정되지 않았어요. config/wedding.ts에서 해당 계좌의 kakaoPayUrl을 입력해 주세요.");
+                              }}
+                              aria-label={`${person.name} 카카오페이 송금`}
+                            >
+                              <span className="kakaopay-mark">pay</span>
+                              <span>송금</span>
+                            </button>
+                          </div>
                         </div>
                       );
                     })}

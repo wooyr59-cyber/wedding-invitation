@@ -11,14 +11,14 @@ export const weddingConfig = {
   },
   family: {
     groom: [
-      { relation: "父", label: "아버지", name: "김아버지", phone: "010-0000-0000", bank: "국민은행", account: "000000-00-000000" },
-      { relation: "母", label: "어머니", name: "이 어머니", phone: "010-0000-0000", bank: "신한은행", account: "000-000-000000" },
-      { relation: "新郎", label: "신랑", name: "김동우", phone: "010-0000-0000", bank: "국민은행", account: "000000-00-000000" }
+      { relation: "父", label: "아버지", name: "김아버지", phone: "010-0000-0000", bank: "국민은행", account: "000000-00-000000", kakaoPayUrl: "" },
+      { relation: "母", label: "어머니", name: "이 어머니", phone: "010-0000-0000", bank: "신한은행", account: "000-000-000000", kakaoPayUrl: "" },
+      { relation: "新郎", label: "신랑", name: "김동우", phone: "010-0000-0000", bank: "국민은행", account: "000000-00-000000", kakaoPayUrl: "" }
     ],
     bride: [
-      { relation: "父", label: "아버지", name: "우아버지", phone: "010-0000-0000", bank: "국민은행", account: "000000-00-000000" },
-      { relation: "母", label: "어머니", name: "최 어머니", phone: "010-0000-0000", bank: "신한은행", account: "000-000-000000" },
-      { relation: "新婦", label: "신부", name: "우유림", phone: "010-0000-0000", bank: "신한은행", account: "000-000-000000" }
+      { relation: "父", label: "아버지", name: "우아버지", phone: "010-0000-0000", bank: "국민은행", account: "000000-00-000000", kakaoPayUrl: "" },
+      { relation: "母", label: "어머니", name: "최 어머니", phone: "010-0000-0000", bank: "신한은행", account: "000-000-000000", kakaoPayUrl: "" },
+      { relation: "新婦", label: "신부", name: "우유림", phone: "010-0000-0000", bank: "신한은행", account: "000-000-000000", kakaoPayUrl: "" }
     ]
   }
 };
