@@ -151,11 +151,15 @@ export default function Guestbook() {
               <span>{item.content}</span>
               <time>{formatDate(item.createdAt)}</time>
             </div>
+            <div className="guest-item-actions">
+              <button type="button" onClick={() => beginEdit(item)}>수정</button>
+              <button type="button" onClick={() => deleteItem(item)}>삭제</button>
+            </div>
           </article>;
         })}
       </div>}
       <div className="guestbook-actions">
-        {items.length > 3 && <button type="button" className="invitation-button invitation-button-soft" onClick={() => { setErrorMessage(""); setActiveModal("list"); }}>전체보기 ({items.length})</button>}
+        <button type="button" className="invitation-button invitation-button-soft guestbook-all-button" onClick={() => { setErrorMessage(""); setActiveModal("list"); }}>전체보기</button>
         <button type="button" className="invitation-button invitation-button-soft guestbook-write-button" onClick={() => { cancelEdit(); setErrorMessage(""); setActiveModal("write"); }}>작성</button>
       </div>
     </ScrollReveal>

@@ -742,3 +742,34 @@ button{cursor:pointer}
   background: #ebe4de !important;
 }
 .guest-form-modal .guestbook-submit-button:disabled { opacity: .6; }
+
+
+/* Guestbook layout refinements */
+.guestbook-actions {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: none !important;
+  margin: 30px 0 0;
+}
+.guestbook-actions button { min-width: 112px; }
+.guestbook-modal {
+  max-width: 520px !important;
+  max-height: 90vh !important;
+  padding: 38px 26px 28px !important;
+}
+.guest-list-modal { max-height: 66vh !important; }
+.guest-item-content b,
+.guest-item-content span { font-size: 14px !important; }
+.guest-item-actions { align-items: flex-start; }
+.guest-item-actions button { white-space: nowrap; }
+@media (max-width: 520px) {
+  .guestbook-modal {
+    width: calc(100vw - 24px) !important;
+    max-height: 92vh !important;
+    padding: 34px 18px 24px !important;
+  }
+  .guest-list-modal { max-height: 70vh !important; }
+  .guestbook-actions button { min-width: 104px; }
+}
