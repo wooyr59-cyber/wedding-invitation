@@ -1,18 +1,51 @@
-# Guestbook database setup
+# Supabase Guestbook setup
 
-1. In the Vercel SQL Editor (Neon PostgreSQL), run `app/api/guestbook/schema.sql`.
-2. Install the Neon serverless driver in the Next.js project:
+## 1. Install the Supabase client
 
-   ```bash
-   npm install @neondatabase/serverless
-   ```
+Run in the Next.js project folder:
 
-3. Add the following variables in Vercel Project Settings > Environment Variables, then redeploy:
-   - `DATABASE_URL`: the Neon connection string for the same database where the SQL schema was run.
-   - `NEXT_PUBLIC_SITE_URL`: the exact current public invitation URL, with no trailing slash.
-   - `NEXT_PUBLIC_KAKAO_JS_KEY`: Kakao Developers JavaScript key.
-4. In Kakao Developers, register the exact current domain as a Web platform and make sure the Kakao SDK / Kakao Navi APIs are enabled for the app.
+```bash
+npm install @supabase/supabase-js
+```
 
-Guestbook passwords are stored as PBKDF2-SHA256 hashes. The API checks the password on the server for both edits and deletions. The public list endpoint never returns password hashes.
+## 2. Supabase environment variables
 
-The guestbook API supports GET (list), POST (create), PATCH (edit), and DELETE (delete). Message content allows up to 5,000 characters.
+In Supabase Dashboard > Project Settings > API, copy the Project URL and the server-side `service_role` key. Add these to Vercel Project Settings > Environment Variables:
+
+- `NEXT_PUBLIC_SUPABASE_URL`: Supabase Project URL.
+- `SUPABASE_SERVICE_ROLE_KEY`: Supabase `service_role` secret key. Server-side only; never prefix it with `NEXT_PUBLIC_` and never expose it in client code.
+
+For local development, add the same variables to `app/.env.local` (the Next.js app directory in this project):
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_SECRET
+```
+
+After changing Vercel environment variables, redeploy the project.
+
+## 3. Database table
+
+The existing `public.wedding_messages` table must contain:
+
+- `id` BIGINT identity primary key
+- `name` VARCHAR(50)
+- `content` TEXT
+- `delete_password` VARCHAR(255)
+- `created_at` TIMESTAMPTZ
+- `updated_at` TIMESTAMPTZ
+
+If needed, run `app/api/guestbook/schema.sql` in Supabase SQL Editor. It enables Row Level Security; the server API uses the service role key and therefore does not need a public table policy.
+
+## 4. API
+
+The existing client calls remain unchanged:
+
+- GET `/api/guestbook`: newest 200 messages
+- POST `/api/guestbook`: create `{ name, content, password }`
+- PATCH `/api/guestbook`: edit `{ id, name, content, password }`
+- DELETE `/api/guestbook`: delete `{ id, password }`
+
+Passwords are stored as PBKDF2-SHA256 hashes. The API verifies the password on the server for edits and deletions, and never returns password hashes in the public list.
+
+`NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_KAKAO_JS_KEY` are separate Kakao sharing settings; they are not needed by the guestbook API.
