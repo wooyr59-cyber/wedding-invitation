@@ -54,7 +54,7 @@ export default function Share() {
   }
 
   function shareKakao() {
-    const configuredUrl = 'https://dongwoo-yurim.vercel.app';
+    const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
     const invitationUrl = configuredUrl
       ? configuredUrl.replace(/\/$/, "")
       : window.location.origin;
@@ -79,7 +79,7 @@ export default function Share() {
         content: {
           title: "김동우 ♥ 우유림 결혼합니다.",
           description: "저희의 소중한 날에 초대합니다.",
-          imageUrl: `${window.location.origin}/images/og-img.jpg`,
+          imageUrl: `${invitationUrl}/images/og-img.jpg`,
           link: { mobileWebUrl: invitationUrl, webUrl: invitationUrl }
         },
         buttonTitle: "청첩장 보기"
