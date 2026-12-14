@@ -54,10 +54,7 @@ export default function Share() {
   }
 
   function shareKakao() {
-    const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
-    const invitationUrl = configuredUrl
-      ? configuredUrl.replace(/\/$/, "")
-      : window.location.origin;
+    const invitationUrl = window.location.href;
     const key = process.env.NEXT_PUBLIC_KAKAO_JS_KEY;
 
     if (!key || !window.Kakao || !window.Kakao.Share) {
