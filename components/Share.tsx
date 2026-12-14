@@ -54,7 +54,7 @@ export default function Share() {
   }
 
   function shareKakao() {
-    const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
+    const configuredUrl = 'https://dongwoo-yurim.vercel.app';
     const invitationUrl = configuredUrl
       ? configuredUrl.replace(/\/$/, "")
       : window.location.origin;
