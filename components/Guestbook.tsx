@@ -143,9 +143,20 @@ export default function Guestbook() {
       <p className="eyebrow">GUESTBOOK</p>
       <h2 className="section-title">축하의 한마디</h2>
       <p className="section-desc">두 사람에게 따뜻한 축하의 마음을 남겨주세요.</p>
+      {items.length > 0 && <div className="guest-list guest-list-preview">
+        {items.slice(0, 3).map(function (item) {
+          return <article className="guest-item" key={item.id}>
+            <div className="guest-item-content">
+              <b>{item.name}</b>
+              <span>{item.content}</span>
+              <time>{formatDate(item.createdAt)}</time>
+            </div>
+          </article>;
+        })}
+      </div>}
       <div className="guestbook-actions">
-        <button type="button" className="invitation-button invitation-button-soft" onClick={() => { setErrorMessage(""); setActiveModal("list"); }}>전체보기</button>
-        <button type="button" className="invitation-button invitation-button-primary" onClick={() => { cancelEdit(); setErrorMessage(""); setActiveModal("write"); }}>작성</button>
+        {items.length > 3 && <button type="button" className="invitation-button invitation-button-soft" onClick={() => { setErrorMessage(""); setActiveModal("list"); }}>전체보기 ({items.length})</button>}
+        <button type="button" className="invitation-button invitation-button-soft guestbook-write-button" onClick={() => { cancelEdit(); setErrorMessage(""); setActiveModal("write"); }}>작성</button>
       </div>
     </ScrollReveal>
     {activeModal && <div className="modal-backdrop guestbook-backdrop" onClick={() => { setActiveModal(null); cancelEdit(); }}>
@@ -168,7 +179,7 @@ export default function Guestbook() {
           <input value={name} onChange={(event) => setName(event.target.value)} placeholder="이름" maxLength={50} required />
           <textarea value={content} onChange={(event) => setContent(event.target.value)} placeholder="축하 메시지를 남겨주세요." rows={6} maxLength={5000} required />
           {editingId === null && <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="수정·삭제 비밀번호" minLength={4} maxLength={32} autoComplete="new-password" required />}
-          <button type="submit" className="invitation-button invitation-button-primary" disabled={loading}>{loading ? "처리 중..." : editingId === null ? "등록하기" : "수정 완료"}</button>
+          <button type="submit" className="invitation-button invitation-button-soft guestbook-submit-button" disabled={loading}>{loading ? "처리 중..." : editingId === null ? "등록하기" : "수정 완료"}</button>
           {editingId !== null && <button type="button" className="guest-cancel-edit" onClick={cancelEdit}>수정 취소</button>}
         </form>}
       </div>

@@ -724,3 +724,21 @@ button{cursor:pointer}
 .guest-form-modal button { margin-top:2px; }
 .guest-form-modal button:disabled { opacity:.55; }
 .guest-form-modal .guest-cancel-edit { border:0; background:transparent; color:#999; font-size:11px; }
+
+
+/* Guestbook: show the latest three messages on the page */
+.guest-list-preview { margin: 26px auto 0; max-width: 440px; text-align: left; }
+.guest-list-preview article { padding: 15px 2px; }
+.guestbook-actions { grid-template-columns: 1fr 1fr; }
+.guestbook-actions:has(button:only-child) { grid-template-columns: minmax(0, 1fr); max-width: 220px; }
+.guestbook-actions .guestbook-write-button,
+.guest-form-modal .guestbook-submit-button {
+  background: #f4f0ec !important;
+  border: 1px solid #e8e0d9 !important;
+  color: #51463f !important;
+}
+.guestbook-actions .guestbook-write-button:hover,
+.guest-form-modal .guestbook-submit-button:hover {
+  background: #ebe4de !important;
+}
+.guest-form-modal .guestbook-submit-button:disabled { opacity: .6; }
