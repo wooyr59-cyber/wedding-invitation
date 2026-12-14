@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 import { weddingConfig } from "@/config/wedding";
 
-declare global { interface Window { naver: any; } }
+declare global { interface Window { naver: any; Kakao?: any; } }
 
 type NavigationType = "naver" | "tmap" | "kakao";
 
@@ -80,8 +80,32 @@ export default function Location() {
   }
   function openKakao() {
     const venue = weddingConfig.venue;
-    const url = "kakaonavi://navigate?name=" + encodeURIComponent(venue.name + " " + venue.hall) + "&x=" + venue.longitude + "&y=" + venue.latitude;
-    window.location.href = url;
+    const destinationName = venue.name + " " + venue.hall;
+    const key = process.env.NEXT_PUBLIC_KAKAO_JS_KEY;
+
+    // Kakao Navi SDK is the preferred launch path on both iOS and Android.
+    if (key && window.Kakao) {
+      try {
+        if (!window.Kakao.isInitialized()) window.Kakao.init(key);
+        if (window.Kakao.Navi && typeof window.Kakao.Navi.start === "function") {
+          window.Kakao.Navi.start({
+            name: destinationName,
+            x: venue.longitude,
+            y: venue.latitude,
+            coordType: "wgs84"
+          });
+          return;
+        }
+      } catch (error) {
+        console.error("Kakao Navi launch failed", error);
+      }
+    }
+
+    // SDK is not configured: try the native app scheme without a delayed redirect
+    // (a delayed web redirect can interrupt a successful app launch).
+    const appUrl = "kakaonavi://navigate?name=" + encodeURIComponent(destinationName)
+      + "&x=" + venue.longitude + "&y=" + venue.latitude + "&coord_type=wgs84";
+    window.location.href = appUrl;
   }
 
   return (

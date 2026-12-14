@@ -16,6 +16,10 @@ export default function Greeting() {
         <div className="hero-names"><b>{weddingConfig.groom.fullName}</b><span>그리고</span><b>{weddingConfig.bride.fullName}</b></div>
         <p className="hero-place">{weddingConfig.date.year}. {String(weddingConfig.date.month).padStart(2,"0")}. {String(weddingConfig.date.day).padStart(2,"0")} {weddingConfig.date.dayName}<br/>{weddingConfig.date.time} · {weddingConfig.venue.name} {weddingConfig.venue.hall}</p>
         <div className="flourish">♥</div>
+        <div className="family-intro">
+          <p><span>{weddingConfig.family.groom[0].name}</span> · <span>{weddingConfig.family.groom[1].name}</span>의 장남 <b>{weddingConfig.groom.fullName}</b></p>
+          <p><span>{weddingConfig.family.bride[0].name}</span> · <span>{weddingConfig.family.bride[1].name}</span>의 장녀 <b>{weddingConfig.bride.fullName}</b></p>
+        </div>
         <Contact />
       </ScrollReveal>
     </section>

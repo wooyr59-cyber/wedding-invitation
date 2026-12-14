@@ -666,3 +666,61 @@ button{cursor:pointer}
     padding: 0 4px;
   }
 }
+
+
+/* Requested refinements */
+/* Feathered transition from the first hero photo into the white invitation page. */
+.hero-photo-wrap { position: relative; }
+.hero-shade { z-index: 1; }
+.hero-photo-wrap::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(90px, 18vw, 150px);
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.72) 58%, #fff 100%);
+}
+.hero-date-grid { z-index: 3; }
+
+/* Parentage line above the contact button. */
+.family-intro {
+  width: min(100%, 390px);
+  margin: 26px auto 24px;
+  padding: 15px 12px;
+  border-top: 1px solid #eee9e5;
+  border-bottom: 1px solid #eee9e5;
+  background: linear-gradient(110deg, #fcfaf8, #fff);
+  color: #777;
+  font-size: 12px;
+  line-height: 2.05;
+  letter-spacing: -.035em;
+}
+.family-intro p { margin: 0; }
+.family-intro b { color: #4a4542; font-weight: 500; }
+
+/* Account holder, bank and account-number text: +1px. */
+.account-person span { font-size: 10px; }
+.account-person b { font-size: 12px; }
+.account-number b { font-size: 10px; }
+.account-number span { font-size: 12px; }
+@media (max-width: 520px) {
+  .account-number span { font-size: 11px; }
+}
+
+.guest-item { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:15px 0; border-bottom:1px solid #eee; text-align:left; }
+.guest-item-content { min-width:0; display:flex; flex:1; flex-direction:column; gap:7px; }
+.guest-item-content b { font-size:12px; font-weight:500; color:#49433f; }
+.guest-item-content span { white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; line-height:1.85; color:#666; }
+.guest-item-content time { font:10px Arial,sans-serif; color:#aaa; }
+.guest-item-actions { display:flex; gap:5px; flex:0 0 auto; }
+.guest-item-actions button { border:1px solid #e7e2de; border-radius:14px; background:#fff; color:#888; padding:5px 9px; font-size:10px; }
+.guestbook-error { margin:14px 0 0; color:#c35c65; font-size:11px; line-height:1.6; }
+.guest-form-modal { display:flex; flex-direction:column; gap:10px; }
+.guest-form-modal input,.guest-form-modal textarea { width:100%; border:1px solid #e8e3df; padding:12px; color:#444; background:#fff; }
+.guest-form-modal textarea { resize:vertical; line-height:1.7; }
+.guest-form-modal button { margin-top:2px; }
+.guest-form-modal button:disabled { opacity:.55; }
+.guest-form-modal .guest-cancel-edit { border:0; background:transparent; color:#999; font-size:11px; }
