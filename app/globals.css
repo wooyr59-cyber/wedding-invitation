@@ -11,8 +11,6 @@ button{cursor:pointer}
 .eyebrow{margin:0 0 17px;font-family:Georgia,"Times New Roman",serif;font-size:10px;letter-spacing:.32em;color:#777}
 .section-title{margin:0;font-size:22px;font-weight:400;letter-spacing:-.05em;color:#2f2f2f}
 .section-desc{margin:16px 0 0;color:#888;font-size:11px;line-height:2}
-.reveal{opacity:0;transform:translate3d(0,48px,0);transition:opacity 1.35s ease,transform 1.45s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
-.reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
 
 /* HERO */
 .hero-section{background:#fff}
@@ -30,10 +28,9 @@ button{cursor:pointer}
 
 /* Common invitation rhythm */
 .greeting-section{padding-top:45px;padding-bottom:45px}
-.poem{margin-top:42px;font-size:13px;line-height:2.5;color:#555}
-.poem p{margin:0 0 28px}
+
 .flourish{margin:38px 0;color:#999;font-size:17px}
-.outline-button{border:1px solid #cfcfcf;background:#fff;color:#555;padding:12px 28px;font-size:10px;letter-spacing:.14em}
+
 .contact-open{margin-top:4px}
 
 .couple-section{padding-top:45px;padding-bottom:45px}
@@ -53,14 +50,12 @@ button{cursor:pointer}
 .calendar-grid span{height:44px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#555}
 .calendar-grid .empty{color:transparent}
 .calendar-grid .wedding-day{width:32px;height:32px;border-radius:50%;background:#ef8e98;color:#fff;justify-self:center;align-self:center}
-.wedding-meta{margin-top:38px;font-size:11px;line-height:1.9;color:#777}
-.wedding-meta .big-date{font-size:16px;letter-spacing:.16em;color:#333}
-.tiny-line{width:25px;height:1px;background:#bbb;margin:18px auto}
+
 .muted{color:#999!important}
 .dday{margin:32px auto 0;font-family:Georgia,"Times New Roman",serif;font-size:20px;letter-spacing:.08em;color:#333}
 
 .location-section{padding:45px 0 45px;background:#fff;text-align:center}
-.location-section>.reveal{padding:0}
+
 .map-wrap{position:relative;margin-top:38px;width:100%;height:310px;overflow:hidden;background:#f5f5f5}
 .map-wrap>div{height:100%}
 .map-placeholder{display:flex;align-items:center;justify-content:center;color:#aaa;font-size:10px}
@@ -71,8 +66,6 @@ button{cursor:pointer}
 .navigation-row button{height:48px;background:#fff;border:1px solid #e1e1e1;display:flex;align-items:center;justify-content:center;gap:7px;color:#444;font-size:10px}
 .nav-icon{width:23px;height:23px;border-radius:7px;display:flex;align-items:center;justify-content:center;font:bold 11px Arial;color:#fff}
 .nav-icon.naver,.nav-icon.tmap,.nav-icon.kakao{background:transparent;overflow:hidden}.nav-icon img{display:block;width:100%;height:100%;object-fit:contain}
-.transport-box{margin:20px 22px 0;padding:18px;background:#fff;text-align:left;border:1px solid #e5e5e5}
-.transport-box p{font-size:10px;line-height:2;margin:0;color:#777}.transport-box b{display:inline-block;width:42px;color:#444;font-weight:500}
 
 .gallery-section{padding-top:45px;padding-bottom:45px}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:34px}
@@ -103,15 +96,14 @@ button{cursor:pointer}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;background:#333;color:#fff;padding:11px 17px;border-radius:20px;font-size:10px;white-space:nowrap}
 
 /* Share */
-.share-section{padding:40px 26px 40px;background:#fff;text-align:center;border-top:1px solid #f0f0f0}.share-title{font-size:20px;font-weight:400;letter-spacing:-.04em;margin:0}.share-copy{font-size:11px;color:#888;line-height:2;margin:15px 0 28px}.kakao-share{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:260px;min-height:62px;padding:0 22px;border:0;border-radius:18px;background:#252522;color:#fff;font-size:12px;letter-spacing:-.02em;box-shadow:0 10px 24px rgba(38,35,31,.12);transition:transform .25s ease,box-shadow .25s ease,background .25s ease}.kakao-share:hover{transform:translateY(-2px);background:#34332f;box-shadow:0 14px 28px rgba(38,35,31,.17)}.kakao-share:active{transform:translateY(0)}.kakao-share-icon{width:29px;height:29px;display:flex;align-items:center;justify-content:center;flex:0 0 29px}.kakao-share-icon img{display:block;width:29px;height:29px;object-fit:contain}.kakao-share-label{font-size:12px;font-weight:500;letter-spacing:-.025em}.kakao-share-arrow{margin-left:auto;font-family:Arial,sans-serif;font-size:18px;font-weight:300;color:#d7c9a9}.share-hint{margin:13px 0 0;color:#aaa;font-size:8px;line-height:1.7}
+.share-section{padding:40px 26px 40px;background:#fff;text-align:center;border-top:1px solid #f0f0f0}.kakao-share{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:260px;min-height:62px;padding:0 22px;border:0;border-radius:18px;background:#252522;color:#fff;font-size:12px;letter-spacing:-.02em;box-shadow:0 10px 24px rgba(38,35,31,.12);transition:transform .25s ease,box-shadow .25s ease,background .25s ease}.kakao-share:hover{transform:translateY(-2px);background:#34332f;box-shadow:0 14px 28px rgba(38,35,31,.17)}.kakao-share:active{transform:translateY(0)}.kakao-share-icon{width:29px;height:29px;display:flex;align-items:center;justify-content:center;flex:0 0 29px}.kakao-share-icon img{display:block;width:29px;height:29px;object-fit:contain}.kakao-share-label{font-size:12px;font-weight:500;letter-spacing:-.025em}
 .footer{padding:24px;text-align:center;background:#fff;color:#aaa;font:7px Arial,sans-serif;letter-spacing:.22em}
 
 .modal-backdrop{position:fixed;inset:0;width:100%;height:100%;z-index:9999;background:rgba(0,0,0,.36);display:flex;align-items:flex-end;justify-content:center;padding:0 14px 14px}.contact-modal{position:relative;width:100%;max-width:470px;background:#fff;border-radius:15px 15px 8px 8px;padding:32px 22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.18);text-align:center}.modal-close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:26px;color:#777}.contact-modal h3{font-size:21px;font-weight:400;margin:0}.contact-groups{margin-top:24px;text-align:left}.contact-family{margin-top:20px}.contact-family:first-child{margin-top:0}.contact-family h4{margin:0;padding:0 0 9px;color:#9b8178;font-size:10px;font-weight:500;letter-spacing:.12em}.contact-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-top:1px solid #eee}.contact-row>div:first-child{display:flex;align-items:center;gap:11px}.contact-row span{font-size:9px;color:#999}.contact-row strong{font-size:12px;font-weight:400}.contact-actions{display:flex;gap:7px}.contact-actions a{width:35px;height:35px;border:1px solid #ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#555}.contact-actions svg{width:17px;height:17px}
 
 @media(max-width:520px){.invitation{max-width:100%;box-shadow:none}.hero-photo-wrap{height:100svh;max-height:850px;min-height:650px}.paper-section{padding-left:24px;padding-right:24px}}
 @media(min-width:521px){body{padding:25px 0;background:#f4f4f4}.invitation{box-shadow:0 0 30px rgba(0,0,0,.08)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
-
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Wedding Countdown */
 .real-countdown {
@@ -191,12 +183,7 @@ button{cursor:pointer}
 ========================= */
 
 /* 일반 CTA 버튼 */
-.outline-button,
-.gallery-more,
-.guest-form button,
-.navigation-row button,
-.kakao-share,
-.contact-open {
+.guest-form button, .navigation-row button, .kakao-share, .contact-open {
   border-radius: 999px;
 }
 
@@ -229,8 +216,6 @@ button{cursor:pointer}
 /* Hero photo stays fixed in scale; no scroll-linked zoom/parallax. */
 .hero-photo-wrap{isolation:isolate}
 .hero-photo{scale:1!important}
-@media(hover:hover){.kakao-share:hover .kakao-share-arrow{transform:translate(2px,-2px)}}
-.kakao-share-arrow{transition:transform .25s ease}
 
 /* Unified invitation buttons: borderless, warm and understated. */
 .invitation-button {
@@ -254,18 +239,18 @@ button{cursor:pointer}
   transition: background .22s ease, color .22s ease, transform .22s ease, box-shadow .22s ease;
 }
 .invitation-button-soft { background: #f4f0ec; color: #51463f; }
-.invitation-button-primary { background: #292724; color: #fff; }
+
 .invitation-button:active { transform: scale(.98); }
 @media (hover:hover) {
   .invitation-button-soft:hover { background: #ebe4de; transform: translateY(-1px); }
-  .invitation-button-primary:hover { background: #403b36; transform: translateY(-1px); box-shadow: 0 8px 18px rgba(38,35,31,.12); }
+  
 }
 .invitation-button:focus-visible { outline: 2px solid #bda99c; outline-offset: 3px; }
 
 .contact-open { min-width: 132px; margin-top: 4px; }
 .navigation-row { gap: 5px; }
 .navigation-row button { min-width: 0; height: 46px; padding: 0 7px; gap: 6px; flex-direction: row; white-space: nowrap; }
-.navigation-row button span:last-child { font-size: 9px; letter-spacing: -.04em; }
+.navigation-row button span:last-child { font-size: 11px; letter-spacing: -.04em; }
 .nav-icon { width: 19px !important; height: 19px !important; flex: 0 0 19px; border-radius: 5px !important; }
 .nav-icon img { width: 19px !important; height: 19px !important; }
 .guest-form button { width: 100%; min-height: 45px; margin-top: 10px; }
@@ -275,7 +260,7 @@ button{cursor:pointer}
 .kakao-share-icon, .kakao-share-icon img { width: 21px; height: 21px; }
 .kakao-share-icon { flex: 0 0 21px; }
 .kakao-share-label { font-size: 11px; }
-.kakao-share-arrow { font-size: 16px; }
+
 .gallery-more-button { border: 0; }
 .contact-actions a { width: 36px; height: 36px; border: 0; background: #f4f0ec; color: #51463f; }
 .contact-actions a:active { transform: scale(.96); }
@@ -311,11 +296,11 @@ button{cursor:pointer}
   transition: background .2s ease, color .2s ease, transform .2s ease;
 }
 .invitation-button-soft { background: #f4f0ec !important; color: #51463f !important; }
-.invitation-button-primary { background: #292724 !important; color: #fff !important; }
+
 .invitation-button:active { transform: scale(.98); }
 @media (hover:hover) {
   .invitation-button-soft:hover { background: #ebe4de !important; transform: translateY(-1px); }
-  .invitation-button-primary:hover { background: #403b36 !important; transform: translateY(-1px); }
+  
 }
 .invitation-button:focus-visible { outline: 2px solid #bda99c; outline-offset: 3px; }
 
@@ -337,15 +322,12 @@ button{cursor:pointer}
 .kakao-share-icon, .kakao-share-icon img { width: 18px; height: 18px; }
 .kakao-share-icon { flex: 0 0 18px; }
 .kakao-share-label { font-size: 10px; font-weight: 400; letter-spacing: -.035em; }
-.kakao-share-arrow { margin-left: auto; font-size: 14px; }
-.share-hint { max-width: 290px; margin-left: auto; margin-right: auto; }
 
 @media (max-width: 360px) {
   .navigation-row { padding-left: 14px; padding-right: 14px; gap: 5px; }
   .navigation-row .invitation-button { gap: 4px; padding: 0 4px; font-size: 8px; }
   .nav-icon, .nav-icon img { width: 17px !important; height: 17px !important; flex-basis: 17px; }
 }
-
 
 /* v6: full-viewport gallery viewer with natural horizontal swipe */
 .lightbox {
@@ -448,10 +430,7 @@ button{cursor:pointer}
   font-weight: 500;
   letter-spacing: -.025em;
 }
-.share-section .kakao-share-arrow {
-  color: #9c8861;
-  font-size: 14px;
-}
+
 @media (hover:hover) {
   .share-section .kakao-share:hover {
     background: linear-gradient(135deg, #fff3c4 0%, #efe3c7 100%) !important;
@@ -470,7 +449,6 @@ button{cursor:pointer}
   .lightbox-arrow.left { left: 7px; }
   .lightbox-arrow.right { right: 7px; }
 }
-
 
 /* v7: editorial collage gallery, smoother lightbox transitions, stable hero viewport */
 .gallery-grid {
@@ -518,16 +496,7 @@ button{cursor:pointer}
   animation-timing-function: cubic-bezier(.22,.72,.24,1);
   animation-fill-mode: both;
 }
-.lightbox-photo.slide-next { animation-name: lightbox-enter-next; }
-.lightbox-photo.slide-prev { animation-name: lightbox-enter-prev; }
-@keyframes lightbox-enter-next {
-  from { opacity: .35; transform: translate3d(5.5%, 0, 0) scale(.985); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
-@keyframes lightbox-enter-prev {
-  from { opacity: .35; transform: translate3d(-5.5%, 0, 0) scale(.985); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
+
 .lightbox-arrow { transition: background .2s ease, opacity .2s ease, transform .2s ease; }
 .lightbox-arrow:active { background: rgba(255,255,255,.24); transform: translateY(-50%) scale(.94); }
 
@@ -559,8 +528,8 @@ button{cursor:pointer}
   .gallery-grid .gallery-item img { transition: none !important; }
 }
 
-
 /* v8 refinements */
+
 .account-group-trigger.account-groom { color: #4779b8; }
 .account-group-trigger.account-bride { color: #d77f9a; }
 .account-group-trigger.account-groom.open { color: #315f9b; }
@@ -572,7 +541,6 @@ button{cursor:pointer}
 .account-detail-row> .account-actions button { display:flex; align-items:center; justify-content:center; gap:4px; min-width:48px; height:31px; padding:0 8px; border:0; border-radius:16px; font-size:9px; }
 .account-actions .account-copy-button { background:#f4f4f4; color:#777; }
 .account-actions .account-pay-button { background:#ffeb00; color:#242424; }
-
 
 .gallery-section { padding-left:24px; padding-right:24px; overflow:hidden; }
 .gallery-grid { margin-left:-24px; margin-right:-24px; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; }
@@ -608,7 +576,6 @@ button{cursor:pointer}
   .account-actions { gap:4px; }
   .account-detail-row> .account-actions button { min-width:42px; padding:0 6px; }
 }
-
 
 /* v9: fixed 3-column rectangular gallery, viewport-filling lightbox,
    equal account action buttons, and modal background scroll lock. */
@@ -667,7 +634,6 @@ button{cursor:pointer}
   }
 }
 
-
 /* Requested refinements */
 /* Feathered transition from the first hero photo into the white invitation page. */
 .hero-photo-wrap { position: relative; }
@@ -694,7 +660,7 @@ button{cursor:pointer}
   border-bottom: 1px solid #eee9e5;
   background: linear-gradient(110deg, #fcfaf8, #fff);
   color: #777;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 2.05;
   letter-spacing: -.035em;
 }
@@ -711,12 +677,6 @@ button{cursor:pointer}
 }
 
 .guest-item { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:15px 0; border-bottom:1px solid #eee; text-align:left; }
-.guest-item-content { min-width:0; display:flex; flex:1; flex-direction:column; gap:7px; }
-.guest-item-content b { font-size:12px; font-weight:500; color:#49433f; }
-.guest-item-content span { white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; line-height:1.85; color:#666; }
-.guest-item-content time { font:10px Arial,sans-serif; color:#aaa; }
-.guest-item-actions { display:flex; gap:5px; flex:0 0 auto; }
-.guest-item-actions button { border:1px solid #e7e2de; border-radius:14px; background:#fff; color:#888; padding:5px 9px; font-size:10px; }
 .guestbook-error { margin:14px 0 0; color:#c35c65; font-size:11px; line-height:1.6; }
 .guest-form-modal { display:flex; flex-direction:column; gap:10px; }
 .guest-form-modal input,.guest-form-modal textarea { width:100%; border:1px solid #e8e3df; padding:12px; color:#444; background:#fff; }
@@ -724,7 +684,6 @@ button{cursor:pointer}
 .guest-form-modal button { margin-top:2px; }
 .guest-form-modal button:disabled { opacity:.55; }
 .guest-form-modal .guest-cancel-edit { border:0; background:transparent; color:#999; font-size:11px; }
-
 
 /* Guestbook: show the latest three messages on the page */
 .guest-list-preview { margin: 26px auto 0; max-width: 440px; text-align: left; }
@@ -743,7 +702,6 @@ button{cursor:pointer}
 }
 .guest-form-modal .guestbook-submit-button:disabled { opacity: .6; }
 
-
 /* Guestbook layout refinements */
 .guestbook-actions {
   display: flex !important;
@@ -760,10 +718,6 @@ button{cursor:pointer}
   padding: 38px 26px 28px !important;
 }
 .guest-list-modal { max-height: 66vh !important; }
-.guest-item-content b,
-.guest-item-content span { font-size: 14px !important; }
-.guest-item-actions { align-items: flex-start; }
-.guest-item-actions button { white-space: nowrap; }
 @media (max-width: 520px) {
   .guestbook-modal {
     width: calc(100vw - 24px) !important;
@@ -773,3 +727,62 @@ button{cursor:pointer}
   .guest-list-modal { max-height: 70vh !important; }
   .guestbook-actions button { min-width: 104px; }
 }
+
+/* ===== v10 refinements ===== */
+
+/* 1. 연락하기 팝업: 하단 → 화면 중앙 */
+.modal-backdrop { align-items: center; padding: 18px; }
+.contact-modal { max-width: 440px; border-radius: 18px; }
+
+/* 2. 갤러리 뷰어: 화면 가득 확대 + 끝에서도 끊김 없는 슬라이드 */
+.lightbox { padding: 0; }
+.lightbox-viewport { height: 100dvh; }
+.lightbox-track { width: auto; height: 100%; transition: none; touch-action: none; }
+.lightbox-slide { height: 100%; padding: 0; }
+.lightbox-photo { width: 100vw; height: 100%; max-width: 100vw; max-height: 100dvh; object-fit: contain; animation: none !important; }
+.lightbox-close { top: max(12px, env(safe-area-inset-top)); }
+
+/* 3·4·5. 축하의 한마디: 이름 줄에만 아이콘 버튼 */
+.guest-list .guest-item { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 16px 2px; text-align: left; border-bottom: 1px solid #eee; }
+.guest-item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+.guest-list .guest-item .guest-item-name { font-size: 14px; font-weight: 500; color: #49433f; margin: 0; }
+.guest-list .guest-item .guest-item-text { display: block; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.85; color: #666; }
+.guest-list .guest-item .guest-item-date { font: 10px Arial, sans-serif; color: #aaa; }
+.guest-item-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.guest-icon-button { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #f4f0ec; color: #8b7a70; display: inline-flex; align-items: center; justify-content: center; }
+.guest-icon-button svg { width: 15px; height: 15px; }
+.guest-icon-button:active { transform: scale(.94); }
+@media (hover: hover) { .guest-icon-button:hover { background: #ebe4de; color: #51463f; } }
+
+/* 6. 오시는 길: 지하철 / 버스 / 주차 카드형 레이아웃 */
+
+/* 7. 카카오톡 초대장 버튼 아래 사진 */
+
+/* 6. 오시는 길: 내비게이션 / 지하철 / 버스 / 주차 */
+.location-section .location-copy { padding-bottom: 28px; }
+.route-info { padding: 44px 26px 52px; background: #fff; text-align: left; }
+.route-title { margin: 0; font-size: 17px; font-weight: 400; letter-spacing: -.03em; color: #2f2f2f; }
+.route-desc { margin: 18px 0 20px; font-size: 12px; line-height: 1.8; color: #777; }
+.route-info .navigation-row { padding: 0; gap: 8px; }
+.route-divider { margin: 40px 0; border-top: 1px dotted #d9cfc7; }
+.route-info .route-title + .route-list { margin-top: 20px; }
+.route-list { list-style: none; margin: 0; padding: 0; }
+.route-list li { display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 2.1; color: #555; }
+.route-dot { flex: 0 0 11px; width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.dot-subway { background: #8b7a70; }
+.dot-bus { background: #d9b8b0; }
+.dot-parking { background: #a39388; }
+.route-note { margin: 18px 0 0; font-size: 12px; line-height: 1.9; color: #888; }
+
+/* 7. 카카오톡 공유: 사진 + 하단 페이드 + 텍스트형 버튼 */
+.share-section { padding: 0 0 8px; border-top: 0; background: #fff; }
+.share-photo-full { position: relative; width: 100%; aspect-ratio: 1600 / 1298; overflow: hidden; background: #fff; }
+.share-photo-full img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.share-section .kakao-share { width: auto; min-width: 0; height: auto; min-height: 0; margin: -18px auto 0; padding: 14px 18px; gap: 10px; position: relative; z-index: 1; background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; color: #333 !important; }
+.share-section .kakao-share:hover { transform: none; background: none !important; box-shadow: none !important; }
+.share-section .kakao-share-icon, .share-section .kakao-share-icon img { width: 24px; height: 24px; }
+.share-section .kakao-share-icon { flex: 0 0 24px; }
+.share-section .kakao-share-label { font-size: 15px; font-weight: 400; letter-spacing: -.03em; color: #333; }
+
+.footer { color: #b3b3b3; }
+

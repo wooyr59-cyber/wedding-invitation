@@ -29,14 +29,14 @@ export default function Home() {
     {/* 갤러리 */}
     <Gallery />
 
+   {/* 마음전하실 곳 */}
+    <Account />
+
     {/* 방명록 */}
     <Guestbook />
 
     {/* 마무리 */}
-    <Closing />
-
-    {/* 마음전하실 곳 */}
-    <Account />
+    {/* <Closing /> */}
 
     {/* 카카오톡 공유하기 */}
     <Share />

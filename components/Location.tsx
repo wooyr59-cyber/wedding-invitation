@@ -118,15 +118,37 @@ export default function Location() {
           <strong>{weddingConfig.venue.name} {weddingConfig.venue.hall}</strong>
           <p>{weddingConfig.venue.address}</p>
         </div>
-        <div className="navigation-row">
-          <button type="button" className="invitation-button invitation-button-soft" onClick={openKakao}><NavIcon type="kakao"/><span>카카오내비</span></button>
-          <button type="button" className="invitation-button invitation-button-soft" onClick={openNaver}><NavIcon type="naver"/><span>네이버 내비</span></button>
-          <button type="button" className="invitation-button invitation-button-soft" onClick={openTmap}><NavIcon type="tmap"/><span>티맵</span></button>
-        </div>
-        <div className="transport-box">
-          <p><b>지하철</b> 1호선 중동역 2번 출구에서 도보 약 10분</p>
-          <p><b>버스</b> 송내역 정류장 하차 후 셔틀/도보 이용</p>
-          <p><b>주차</b> 웨딩홀 지하 주차장 이용 가능</p>
+        <div className="route-info">
+          <h3 className="route-title">내비게이션</h3>
+          <p className="route-desc">원하시는 앱을 선택하시면 길안내가 시작됩니다.</p>
+          <div className="navigation-row">
+            <button type="button" className="invitation-button invitation-button-soft" onClick={openKakao}><NavIcon type="kakao"/><span>카카오내비</span></button>
+            <button type="button" className="invitation-button invitation-button-soft" onClick={openNaver}><NavIcon type="naver"/><span>네이버 내비</span></button>
+            <button type="button" className="invitation-button invitation-button-soft" onClick={openTmap}><NavIcon type="tmap"/><span>티맵</span></button>
+          </div>
+
+          <div className="route-divider" />
+
+          <h3 className="route-title">지하철</h3>
+          <ul className="route-list">
+            <li><i className="route-dot dot-subway" />1호선 중동역 2번 출구</li>
+          </ul>
+          <p className="route-note">· 2번 출구에서 도보 약 10분</p>
+
+          <div className="route-divider" />
+
+          <h3 className="route-title">버스</h3>
+          <ul className="route-list">
+            <li><i className="route-dot dot-bus" />송내역 정류장 하차</li>
+          </ul>
+          <p className="route-note">· 하차 후 셔틀 또는 도보로 이용해 주세요.</p>
+
+          <div className="route-divider" />
+
+          <h3 className="route-title">주차</h3>
+          <ul className="route-list">
+            <li><i className="route-dot dot-parking" />웨딩홀 지하 주차장 이용 가능</li>
+          </ul>
         </div>
       </ScrollReveal>
     </section>

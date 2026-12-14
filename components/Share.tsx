@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 
 declare global {
@@ -10,8 +10,6 @@ declare global {
 }
 
 export default function Share() {
-  const [kakaoReady, setKakaoReady] = useState(false);
-
   useEffect(function () {
     const key = process.env.NEXT_PUBLIC_KAKAO_JS_KEY;
     if (!key) return;
@@ -23,7 +21,6 @@ export default function Share() {
         try {
           if (!window.Kakao.isInitialized()) window.Kakao.init(key);
           const ready = window.Kakao.isInitialized() && !!window.Kakao.Share;
-          setKakaoReady(ready);
           if (ready) window.clearInterval(timer);
         } catch (error) {
           console.error("Kakao SDK initialization failed", error);
@@ -101,17 +98,16 @@ export default function Share() {
 
   return (
     <section className="share-section">
+      <div className="share-photo-full">
+        <img src="/images/wedding-share.jpg" alt="신랑 신부" loading="lazy" decoding="async" />
+      </div>
       <ScrollReveal>
-        <p className="eyebrow">SHARE</p>
-        <p className="share-copy">청첩장을 카카오톡으로 전해보세요.</p>
-        <button type="button" className="invitation-button invitation-button-primary kakao-share" onClick={shareKakao}>
+        <button type="button" className="kakao-share" onClick={shareKakao}>
           <span className="kakao-share-icon" aria-hidden="true">
             <img src="/icons/kakao-talk.svg" alt="" />
           </span>
           <span className="kakao-share-label">카카오톡으로 초대장 보내기</span>
-          <span className="kakao-share-arrow" aria-hidden="true">↗</span>
         </button>
-        <p className="share-hint">{kakaoReady ? "카카오톡 카드에 '청첩장 보기' 버튼이 포함되어 전송됩니다." : "카카오 SDK 설정 시 '청첩장 보기' 버튼이 포함된 카카오톡 카드로 공유됩니다."}</p>
       </ScrollReveal>
     </section>
   );

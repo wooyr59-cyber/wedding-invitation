@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
+import { PencilIcon, TrashIcon } from "@/components/Icon";
 
 type Guest = {
   id: number | string;
@@ -146,15 +147,9 @@ export default function Guestbook() {
       {items.length > 0 && <div className="guest-list guest-list-preview">
         {items.slice(0, 3).map(function (item) {
           return <article className="guest-item" key={item.id}>
-            <div className="guest-item-content">
-              <b>{item.name}</b>
-              <span>{item.content}</span>
-              <time>{formatDate(item.createdAt)}</time>
-            </div>
-            <div className="guest-item-actions">
-              <button type="button" onClick={() => beginEdit(item)}>수정</button>
-              <button type="button" onClick={() => deleteItem(item)}>삭제</button>
-            </div>
+            <div className="guest-item-head"><b className="guest-item-name">{item.name}</b></div>
+            <span className="guest-item-text">{item.content}</span>
+            <time className="guest-item-date">{formatDate(item.createdAt)}</time>
           </article>;
         })}
       </div>}
@@ -172,11 +167,15 @@ export default function Guestbook() {
         {activeModal === "list" ? <div className="guest-list guest-list-modal">
           {items.length === 0 ? <p className="guest-empty">등록된 글이 없습니다.</p> : items.map(function (item) {
             return <article className="guest-item" key={item.id}>
-              <div className="guest-item-content"><b>{item.name}</b><span>{item.content}</span><time>{formatDate(item.createdAt)}</time></div>
-              <div className="guest-item-actions">
-                <button type="button" onClick={() => beginEdit(item)}>수정</button>
-                <button type="button" onClick={() => deleteItem(item)}>삭제</button>
+              <div className="guest-item-head">
+                <b className="guest-item-name">{item.name}</b>
+                <div className="guest-item-actions">
+                  <button type="button" className="guest-icon-button" onClick={() => beginEdit(item)} aria-label="수정"><PencilIcon /></button>
+                  <button type="button" className="guest-icon-button" onClick={() => deleteItem(item)} aria-label="삭제"><TrashIcon /></button>
+                </div>
               </div>
+              <span className="guest-item-text">{item.content}</span>
+              <time className="guest-item-date">{formatDate(item.createdAt)}</time>
             </article>;
           })}
         </div> : <form className="guest-form guest-form-modal" onSubmit={editingId === null ? submit : saveEdit}>
