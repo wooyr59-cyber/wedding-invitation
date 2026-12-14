@@ -556,7 +556,7 @@ button{cursor:pointer}
 .lightbox-close,.lightbox-counter { z-index:3; }
 
 .guestbook-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:32px auto 0; max-width:340px; }
-.guestbook-actions button { height:45px; border-radius:24px; font-size:11px; }
+.guestbook-actions button { height:40px; border-radius:24px; font-size:11px; }
 .guestbook-backdrop { align-items:center; padding:18px; }
 .guestbook-modal { position:relative; width:100%; max-width:440px; max-height:min(78vh,680px); overflow:auto; background:#fff; border-radius:16px; padding:34px 22px 24px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,.18); }
 .guestbook-modal h3 { margin:0; font-size:19px; font-weight:400; }
@@ -656,22 +656,18 @@ button{cursor:pointer}
   width: min(100%, 390px);
   margin: 26px auto 24px;
   padding: 15px 12px;
-  border-top: 1px solid #eee9e5;
-  border-bottom: 1px solid #eee9e5;
-  background: linear-gradient(110deg, #fcfaf8, #fff);
   color: #777;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 2.05;
-  letter-spacing: -.035em;
 }
 .family-intro p { margin: 0; }
-.family-intro b { color: #4a4542; font-weight: 500; }
+.family-intro b { color: #4a4542; font-weight: 500; font-size: 13px; }
 
 /* Account holder, bank and account-number text: +1px. */
 .account-person span { font-size: 10px; }
 .account-person b { font-size: 12px; }
-.account-number b { font-size: 10px; }
-.account-number span { font-size: 12px; }
+.account-number b { font-size: 12px; }
+.account-number span { font-size: 14px; }
 @media (max-width: 520px) {
   .account-number span { font-size: 11px; }
 }
@@ -693,7 +689,6 @@ button{cursor:pointer}
 .guestbook-actions .guestbook-write-button,
 .guest-form-modal .guestbook-submit-button {
   background: #f4f0ec !important;
-  border: 1px solid #e8e0d9 !important;
   color: #51463f !important;
 }
 .guestbook-actions .guestbook-write-button:hover,
@@ -764,15 +759,15 @@ button{cursor:pointer}
 .route-title { margin: 0; font-size: 17px; font-weight: 400; letter-spacing: -.03em; color: #2f2f2f; }
 .route-desc { margin: 18px 0 20px; font-size: 12px; line-height: 1.8; color: #777; }
 .route-info .navigation-row { padding: 0; gap: 8px; }
-.route-divider { margin: 40px 0; border-top: 1px dotted #d9cfc7; }
-.route-info .route-title + .route-list { margin-top: 20px; }
+.route-divider { margin: 20px 0; border-top: 1px dotted #d9cfc7; }
+.route-info .route-title + .route-list { margin-top: 10px; }
 .route-list { list-style: none; margin: 0; padding: 0; }
 .route-list li { display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 2.1; color: #555; }
 .route-dot { flex: 0 0 11px; width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
 .dot-subway { background: #8b7a70; }
 .dot-bus { background: #d9b8b0; }
 .dot-parking { background: #a39388; }
-.route-note { margin: 18px 0 0; font-size: 12px; line-height: 1.9; color: #888; }
+.route-note { margin: 6px 0 0; font-size: 12px; line-height: 1.9; color: #888; }
 
 /* 7. 카카오톡 공유: 사진 + 하단 페이드 + 텍스트형 버튼 */
 .share-section { padding: 0 0 8px; border-top: 0; background: #fff; }
