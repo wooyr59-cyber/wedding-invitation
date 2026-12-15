@@ -890,10 +890,10 @@ button{cursor:pointer}
   white-space: pre-line;
 }
 
-/* 2. 방명록 포스트잇 + 경계선 위에 걸치는 반투명 베이지 마스킹테이프 */
+/* 2. 방명록 포스트잇 + 마스킹테이프 */
 .guest-list-preview,
 .guest-list-modal {
-  padding-top: 14px !important;
+  padding-top: 12px !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
 }
@@ -905,11 +905,11 @@ button{cursor:pointer}
   gap: 12px;
   width: 100%;
   max-width: 320px;
-  margin: 18px auto 26px;
-  padding: 26px 18px 17px;
-  background: #faf7f2;
-  border: 1px solid #ebe4dc;
-  box-shadow: 0 5px 14px rgba(81, 70, 63, 0.06);
+  margin: 16px auto 24px;
+  padding: 25px 18px 17px;
+  background: #fcfbf8;
+  border-bottom: 0;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.06);
   text-align: left;
   overflow: visible !important;
 }
@@ -919,20 +919,17 @@ button{cursor:pointer}
 .guest-list .guest-postit:nth-child(4n + 3) { transform: rotate(-0.7deg); }
 .guest-list .guest-postit:nth-child(4n) { transform: rotate(0.9deg); }
 
-/* 포스트잇 윗변을 반쯤 가로질러 붙은 반투명 테이프 */
 .guest-postit-tape {
   position: absolute;
-  top: -11px;
+  top: -12px;
   left: 50%;
   z-index: 5;
-  transform: translateX(-50%) rotate(-2deg);
-  width: 62px;
-  height: 21px;
-  background: rgba(214, 196, 180, 0.46);
-  border-left: 1px dashed rgba(163, 147, 136, 0.45);
-  border-right: 1px dashed rgba(163, 147, 136, 0.45);
-  box-shadow: 0 1px 2px rgba(81, 70, 63, 0.06);
-  backdrop-filter: blur(0.5px);
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 56px;
+  height: 18px;
+  background: rgba(226, 214, 204, 0.48);
+  border-left: 1px dashed rgba(163, 147, 136, 0.35);
+  border-right: 1px dashed rgba(163, 147, 136, 0.35);
   pointer-events: none;
 }
 
@@ -997,4 +994,10 @@ button{cursor:pointer}
 .guest-list .guest-postit .guest-postit-date {
   font: 11px Arial, sans-serif;
   color: #9e9891;
+}
+
+.guest-list-modal {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  padding: 6px 8px;
 }
