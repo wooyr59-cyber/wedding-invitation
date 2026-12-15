@@ -782,9 +782,9 @@ button{cursor:pointer}
 
 .footer { color: #b3b3b3; }
 
-/* ===== v11: Our Story (Polaroid) & Guestbook Post-it (Masking Tape) ===== */
+/* ===== v11: Our Story (Polaroid) & Guestbook Post-it (Beige Tape) ===== */
 
-/* 1. 우리의 이야기 (이전 버전 폴라로이드 그대로 복원) */
+/* 1. 우리의 이야기 */
 .our-story-section {
   padding-top: 45px;
   padding-bottom: 45px;
@@ -890,7 +890,7 @@ button{cursor:pointer}
   white-space: pre-line;
 }
 
-/* 2. 방명록 포스트잇 + 마스킹테이프 질감 디자인 */
+/* 2. 방명록 포스트잇 + 상단 중앙 반투명 베이지 테이프 */
 .guest-list .guest-postit {
   position: relative;
   display: flex;
@@ -914,48 +914,16 @@ button{cursor:pointer}
 
 .guest-postit-tape {
   position: absolute;
-  top: -8px;
+  top: -9px;
   left: 50%;
   z-index: 2;
+  transform: translateX(-50%) rotate(-1.5deg);
   width: 54px;
   height: 17px;
-  transform: translateX(-50%) rotate(-2deg);
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.14) 0px,
-      rgba(255, 255, 255, 0.14) 2px,
-      rgba(196, 156, 158, 0.08) 2px,
-      rgba(196, 156, 158, 0.08) 4px
-    ),
-    linear-gradient(
-      180deg,
-      rgba(224, 187, 189, 0.68) 0%,
-      rgba(212, 171, 174, 0.58) 100%
-    );
-  border-left: 1px dashed rgba(175, 138, 138, 0.35);
-  border-right: 1px dashed rgba(175, 138, 138, 0.35);
-  box-shadow: 0 1px 3px rgba(81, 70, 63, 0.08);
+  background: rgba(226, 214, 204, 0.65);
+  border-left: 1px dashed rgba(163, 147, 136, 0.4);
+  border-right: 1px dashed rgba(163, 147, 136, 0.4);
   pointer-events: none;
-}
-
-.guest-list .guest-postit:nth-child(2n) .guest-postit-tape {
-  transform: translateX(-50%) rotate(1.8deg);
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.14) 0px,
-      rgba(255, 255, 255, 0.14) 2px,
-      rgba(176, 156, 142, 0.08) 2px,
-      rgba(176, 156, 142, 0.08) 4px
-    ),
-    linear-gradient(
-      180deg,
-      rgba(219, 203, 191, 0.72) 0%,
-      rgba(205, 186, 172, 0.6) 100%
-    );
-  border-left: 1px dashed rgba(150, 132, 118, 0.35);
-  border-right: 1px dashed rgba(150, 132, 118, 0.35);
 }
 
 .guest-postit-actions {
