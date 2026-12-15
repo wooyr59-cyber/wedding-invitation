@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
-import { PencilIcon, TrashIcon } from "@/components/Icon";
+import { PencilIcon } from "@/components/Icon";
 
 type Guest = {
   id: number | string;
@@ -40,7 +40,6 @@ export default function Guestbook() {
     loadItems();
   }, []);
 
-  // 연락하기 팝업과 동일하게 배경 스크롤만 잠그고 현재 스크롤 위치는 변경하지 않습니다.
   useEffect(function () {
     if (!activeModal) return;
     const previousOverflow = document.body.style.overflow;
@@ -136,7 +135,34 @@ export default function Guestbook() {
   }
 
   function formatDate(value: string) {
-    return new Date(value).toLocaleDateString("ko-KR", { year: "numeric", month: "2-digit", day: "2-digit" });
+    return new Date(value)
+      .toLocaleDateString("ko-KR", { year: "numeric", month: "2-digit", day: "2-digit" })
+      .replace(/\. /g, ".")
+      .replace(/\.$/, "");
+  }
+
+  function renderPostIt(item: Guest, showEditButton: boolean) {
+    return (
+      <article className={`guest-postit${showEditButton ? " has-edit" : ""}`} key={item.id}>
+        <span className="guest-postit-tape" aria-hidden="true" />
+        <div className="guest-postit-actions">
+          {showEditButton && (
+            <button type="button" className="guest-icon-button" onClick={() => beginEdit(item)} aria-label="수정">
+              <PencilIcon />
+            </button>
+          )}
+          <button type="button" className="guest-postit-close" onClick={() => deleteItem(item)} aria-label="삭제">
+            ×
+          </button>
+        </div>
+        <span className="guest-postit-text">{item.content}</span>
+        <div className="guest-postit-footer">
+          <span className="guest-postit-from">from</span>
+          <b className="guest-postit-name">{item.name}</b>
+          <time className="guest-postit-date">{formatDate(item.createdAt)}</time>
+        </div>
+      </article>
+    );
   }
 
   return <section className="paper-section guestbook-section">
@@ -146,11 +172,7 @@ export default function Guestbook() {
       <p className="section-desc">두 사람에게 따뜻한 축하의 마음을 남겨주세요.</p>
       {items.length > 0 && <div className="guest-list guest-list-preview">
         {items.slice(0, 3).map(function (item) {
-          return <article className="guest-item" key={item.id}>
-            <div className="guest-item-head"><b className="guest-item-name">{item.name}</b></div>
-            <span className="guest-item-text">{item.content}</span>
-            <time className="guest-item-date">{formatDate(item.createdAt)}</time>
-          </article>;
+          return renderPostIt(item, false);
         })}
       </div>}
       <div className="guestbook-actions">
@@ -166,17 +188,7 @@ export default function Guestbook() {
         {errorMessage && <p className="guestbook-error" role="alert">{errorMessage}</p>}
         {activeModal === "list" ? <div className="guest-list guest-list-modal">
           {items.length === 0 ? <p className="guest-empty">등록된 글이 없습니다.</p> : items.map(function (item) {
-            return <article className="guest-item" key={item.id}>
-              <div className="guest-item-head">
-                <b className="guest-item-name">{item.name}</b>
-                <div className="guest-item-actions">
-                  <button type="button" className="guest-icon-button" onClick={() => beginEdit(item)} aria-label="수정"><PencilIcon /></button>
-                  <button type="button" className="guest-icon-button" onClick={() => deleteItem(item)} aria-label="삭제"><TrashIcon /></button>
-                </div>
-              </div>
-              <span className="guest-item-text">{item.content}</span>
-              <time className="guest-item-date">{formatDate(item.createdAt)}</time>
-            </article>;
+            return renderPostIt(item, true);
           })}
         </div> : <form className="guest-form guest-form-modal" onSubmit={editingId === null ? submit : saveEdit}>
           <input value={name} onChange={(event) => setName(event.target.value)} placeholder="이름" maxLength={50} required />

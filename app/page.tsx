@@ -3,6 +3,7 @@ import Greeting from "@/components/Greeting";
 import Couple from "@/components/Couple";
 import WeddingInfo from "@/components/WeddingInfo";
 import Location from "@/components/Location";
+import OurStory from "@/components/OurStory";
 import Gallery from "@/components/Gallery";
 import Guestbook from "@/components/Guestbook";
 import Account from "@/components/Account";
@@ -25,6 +26,9 @@ export default function Home() {
 
     {/* 장소 안내 */}
     <Location />
+
+    {/* 우리의 이야기 */}
+    <OurStory />
 
     {/* 갤러리 */}
     <Gallery />
