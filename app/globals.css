@@ -921,7 +921,7 @@ button{cursor:pointer}
 
 .guest-postit-tape {
   position: absolute;
-  top: -12px;
+  top: -14px;
   left: 50%;
   z-index: 5;
   transform: translateX(-50%) rotate(-1.5deg);

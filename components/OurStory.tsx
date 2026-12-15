@@ -91,7 +91,6 @@ export default function OurStory() {
                 </div>
                 <div className="story-caption-row">
                   <p className="story-caption">{item.caption}</p>
-                  <span className="story-stamp">#{String(idx + 1).padStart(2, "0")}</span>
                 </div>
               </div>
             );
