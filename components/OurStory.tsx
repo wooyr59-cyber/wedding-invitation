@@ -89,7 +89,10 @@ export default function OurStory() {
                 <div className="story-photo-box">
                   <img src={item.image} alt={item.caption} draggable={false} />
                 </div>
-                <p className="story-caption">{item.caption}</p>
+                <div className="story-caption-row">
+                  <p className="story-caption">{item.caption}</p>
+                  <span className="story-stamp">#{String(idx + 1).padStart(2, "0")}</span>
+                </div>
               </div>
             );
           })}

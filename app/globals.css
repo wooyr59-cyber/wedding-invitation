@@ -782,9 +782,9 @@ button{cursor:pointer}
 
 .footer { color: #b3b3b3; }
 
-/* ===== v11: Our Story (Polaroid) & Guestbook Post-it ===== */
+/* ===== v11: Our Story (Polaroid) & Guestbook Post-it (Masking Tape) ===== */
 
-/* 1. 우리의 이야기 (폴라로이드 스택 - 사진 비율에 따라 크기 자동 조절) */
+/* 1. 우리의 이야기 (이전 버전 폴라로이드 그대로 복원) */
 .our-story-section {
   padding-top: 45px;
   padding-bottom: 45px;
@@ -890,7 +890,7 @@ button{cursor:pointer}
   white-space: pre-line;
 }
 
-/* 2. 방명록 포스트잇 디자인 */
+/* 2. 방명록 포스트잇 + 마스킹테이프 질감 디자인 */
 .guest-list .guest-postit {
   position: relative;
   display: flex;
@@ -898,11 +898,11 @@ button{cursor:pointer}
   gap: 12px;
   width: 100%;
   max-width: 320px;
-  margin: 14px auto 22px;
-  padding: 24px 18px 16px;
+  margin: 16px auto 24px;
+  padding: 25px 18px 17px;
   background: #fcfbf8;
   border-bottom: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.06);
   text-align: left;
   overflow: visible;
 }
@@ -914,17 +914,48 @@ button{cursor:pointer}
 
 .guest-postit-tape {
   position: absolute;
-  top: -7px;
+  top: -8px;
   left: 50%;
   z-index: 2;
-  transform: translateX(-50%) rotate(-1.5deg);
-  width: 48px;
-  height: 16px;
-  background: rgba(214, 184, 184, 0.62);
+  width: 54px;
+  height: 17px;
+  transform: translateX(-50%) rotate(-2deg);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 2px,
+      rgba(196, 156, 158, 0.08) 2px,
+      rgba(196, 156, 158, 0.08) 4px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(224, 187, 189, 0.68) 0%,
+      rgba(212, 171, 174, 0.58) 100%
+    );
   border-left: 1px dashed rgba(175, 138, 138, 0.35);
   border-right: 1px dashed rgba(175, 138, 138, 0.35);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 3px rgba(81, 70, 63, 0.08);
   pointer-events: none;
+}
+
+.guest-list .guest-postit:nth-child(2n) .guest-postit-tape {
+  transform: translateX(-50%) rotate(1.8deg);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 2px,
+      rgba(176, 156, 142, 0.08) 2px,
+      rgba(176, 156, 142, 0.08) 4px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(219, 203, 191, 0.72) 0%,
+      rgba(205, 186, 172, 0.6) 100%
+    );
+  border-left: 1px dashed rgba(150, 132, 118, 0.35);
+  border-right: 1px dashed rgba(150, 132, 118, 0.35);
 }
 
 .guest-postit-actions {
